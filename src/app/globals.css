@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --background: var(--color-background, #ffffff);
+  --foreground: var(--color-text, #171717);
+  --primary: var(--color-primary, #1a1a2e);
+  --accent: var(--color-accent, #e63946);
+  --accent-light: #fce8ea;
+  --section-alt: var(--color-section-alt, #f8f8fa);
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-text);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-section-alt: var(--section-alt);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --radius: var(--radius, 16px);
+  --radius-sm: var(--radius-sm);
+  --radius-lg: var(--radius-lg);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: var(--color-text, #111111);
+  background: var(--color-background, #ffffff);
+}
+
+/* Dark mode overrides (when data-mode="dark" is set on html from client.brand.mode) */
+[data-mode="dark"] {
+  --color-background: #0a0a0a;
+  --color-text: #f0f0f0;
+  --color-surface: #1a1a1a;
+  --color-border: rgba(255, 255, 255, 0.1);
+}
+
+[data-mode="light"] {
+  --color-surface: #f8f7f4;
+  --color-border: #e5e7eb;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+/* So anchor targets (e.g. #tjanster, #om-oss) sit below the sticky header */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
